@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pendaftaran Lomba WebNation - Elegan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #0ea5a4;
+      --secondary: #1e293b;
+      --accent: #94a3b8;
+      --error: #ef476f;
+      --bg: #f8fafc;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      --transition: .4s ease;
+      --font: 'Poppins', sans-serif;
+    }
+
+    body {
+      font-family: var(--font);
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+    }
+
+    .container {
+      max-width: 950px;
+      margin: auto;
+      background: #fff;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .header h1 {
+      font-size: 2.5em;
+      color: var(--primary);
+    }
+
+    .header p {
+      color: var(--accent);
+      margin-top: 5px;
+      font-size: 1.1em;
+    }
+
+    .info-box {
+      background: #e0f2f1;
+      border-left: 6px solid var(--primary);
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+    }
+
+    .info-box h3 {
+      margin-top: 0;
+      color: var(--primary);
+    }
+
+    .info-box ul {
+      margin: 10px 0;
+      padding-left: 20px;
+      color: var(--secondary);
+    }
+
+    .progress-bar-container {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .progress-bar {
+      position: absolute;
+      top: 15px;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: #e2e8f0;
+      border-radius: 2px;
+      z-index: 0;
+    }
+
+    .progress-fill {
+      position: absolute;
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: var(--transition);
+      border-radius: 2px;
+    }
+
+    .progress-step {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .progress-step i {
+      font-size: 1.5em;
+      color: #cbd5e1;
+      transition: var(--transition);
+    }
+
+    .progress-step.active i {
+      color: var(--primary);
+    }
+
+    .progress-step span {
+      display: block;
+      margin-top: 8px;
+      font-size: .85em;
+      color: #64748b;
+    }
+
+    .progress-step.active span {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .form-step {
+      display: none;
+      animation: fadeIn var(--transition);
+    }
+
+    .form-step.active {
+      display: grid;
+      animation: slideIn var(--transition);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0
+      }
+
+      to {
+        opacity: 1
+      }
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(30px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0)
+      }
+    }
+
+    .form-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px 30px;
+    }
+
+    .full-width {
+      grid-column: 1/-1;
+    }
+
+    .input-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+      transition: var(--transition);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(14, 165, 164, 0.15);
+    }
+
+    .error-msg {
+      color: var(--error);
+      font-size: .85em;
+      margin-top: 4px;
+      display: none;
+    }
+
+    input.error,
+    select.error,
+    textarea.error {
+      border-color: var(--error);
+    }
+
+    .button-group {
+      display: flex;
+      justify-content: flex-end;
+      gap: 15px;
+      margin-top: 30px;
+      grid-column: 1/-1;
+    }
+
+    button {
+      padding: 12px 28px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: var(--transition);
+      font-weight: 600;
+    }
+
+    .next-btn,
+    .submit-btn {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .next-btn:hover,
+    .submit-btn:hover {
+      background: #0b7270;
+    }
+
+    .prev-btn {
+      background: #fff;
+      border: 1px solid #ccc;
+    }
+
+    .prev-btn:hover {
+      background: #f0f0f0;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-content {
+      background: #fff;
+      border-radius: 14px;
+      padding: 35px;
+      width: 90%;
+      max-width: 500px;
+      margin: 10% auto;
+      text-align: center;
+      animation: popIn .3s ease;
+    }
+
+    .modal-content h2 {
+      color: var(--primary);
+    }
+
+    @keyframes popIn {
+      from {
+        transform: scale(0.9);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1
+      }
+    }
+
+    .preview-box {
+      background: #f1f5f9;
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .preview-box h4 {
+      margin-top: 0;
+      color: var(--primary);
+    }
+
+    .team-members {
+      margin-top: 15px;
+    }
+
+    .team-members .member {
+      margin-bottom: 10px;
+    }
+
+    @media(max-width:768px) {
+      .form-content {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <div class="header">
+      <h1>Pendaftaran Lomba WebNation</h1>
+      <p>Tunjukkan kreativitasmu dan menangkan hadiahnya!</p>
+    </div>
+
+    <div class="info-box">
+      <h3>Informasi Lomba</h3>
+      <ul>
+        <li><b>Tanggal:</b> 10 November 2025</li>
+        <li><b>Kategori:</b> Web Design, UI/UX, Frontend, Backend, Mobile App, Game Web</li>
+        <li><b>Hadiah:</b> Rp 10.000.000 + Sertifikat</li>
+        <li><b>Syarat:</b> Peserta boleh individu atau tim maksimal 3 orang</li>
+        <li><b>Format karya:</b> ZIP, PDF, PNG, JPG</li>
+      </ul>
+    </div>
+
+    <div class="progress-bar-container">
+      <div class="progress-bar">
+        <div class="progress-fill"></div>
+      </div>
+      <div class="progress-step active" data-step="1"><i class="fas fa-user"></i><span>Data</span></div>
+      <div class="progress-step" data-step="2"><i class="fas fa-list"></i><span>Kategori</span></div>
+      <div class="progress-step" data-step="3"><i class="fas fa-upload"></i><span>Upload</span></div>
+      <div class="progress-step" data-step="4"><i class="fas fa-file-alt"></i><span>Deskripsi</span></div>
+      <div class="progress-step" data-step="5"><i class="fas fa-eye"></i><span>Preview</span></div>
+    </div>
+
+    <form id="competition-form">
+      <!-- Step 1 -->
+      <div class="form-step active" data-step="1">
+        <div class="form-content">
+          <div class="input-group">
+            <label>Nama Lengkap *</label>
+            <input type="text" id="nama" required placeholder="Nama Lengkap">
+            <span class="error-msg">Nama harus diisi</span>
+          </div>
+          <div class="input-group">
+            <label>Email *</label>
+            <input type="email" id="email" required placeholder="123@email.com">
+            <span class="error-msg">Email harus diisi atau format salah</span>
+          </div>
+          <div class="input-group">
+            <label>Asal Sekolah / Instansi *</label>
+            <input type="text" id="asal" required placeholder="Asal Sekolah">
+            <span class="error-msg">Asal sekolah harus diisi</span>
+          </div>
+          <div class="input-group">
+            <label>Tipe Peserta *</label>
+            <select id="tipe" required>
+              <option value="">Pilih...</option>
+              <option>Individu</option>
+              <option>Tim</option>
+            </select>
+            <span class="error-msg">Tipe peserta harus dipilih</span>
+          </div>
+          <div class="team-members full-width" id="team-members-container" style="display:none;">
+            <h4>Anggota Tim (maks 2 tambahan)</h4>
+            <div class="member"><input type="text" class="team-name" placeholder="Nama anggota 1"><input type="email"
+                class="team-email" placeholder="Email anggota 1"><span class="error-msg">Harap isi nama dan email
+                anggota</span></div>
+            <div class="member"><input type="text" class="team-name" placeholder="Nama anggota 2"><input type="email"
+                class="team-email" placeholder="Email anggota 2"><span class="error-msg">Harap isi nama dan email
+                anggota</span></div>
+          </div>
+          <div class="button-group">
+            <button type="button" class="next-btn" data-step="1">Lanjut</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2 - Kategori -->
+      <div class="form-step" data-step="2">
+        <div class="form-content">
+          <div class="input-group full-width">
+            <label>Pilih Jenis Lomba *</label>
+            <select id="kategori" required>
+              <option value="">Pilih Kategori...</option>
+              <option>Web Design</option>
+              <option>UI/UX</option>
+              <option>Frontend Development</option>
+              <option>Backend Development</option>
+              <option>Mobile App</option>
+              <option>Game Web</option>
+            </select>
+            <span class="error-msg">Kategori harus dipilih</span>
+          </div>
+          <div class="button-group">
+            <button type="button" class="prev-btn" data-step="2">Kembali</button>
+            <button type="button" class="next-btn" data-step="2">Lanjut</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 - Upload -->
+      <div class="form-step" data-step="3">
+        <div class="form-content">
+          <div class="input-group full-width">
+            <label>Upload Karya *</label>
+            <input type="file" id="karya" accept=".zip,.pdf,.png,.jpg" required>
+            <span class="error-msg">Karya harus diunggah</span>
+          </div>
+          <div class="button-group">
+            <button type="button" class="prev-btn" data-step="3">Kembali</button>
+            <button type="button" class="next-btn" data-step="3">Lanjut</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4 - Deskripsi -->
+      <div class="form-step" data-step="4">
+        <div class="form-content">
+          <div class="input-group full-width">
+            <label>Deskripsi Karya *</label>
+            <textarea id="deskripsi" rows="5" placeholder="Ceritakan ide dan tujuan karya..." required></textarea>
+            <span class="error-msg">Deskripsi harus diisi</span>
+          </div>
+          <div class="button-group">
+            <button type="button" class="prev-btn" data-step="4">Kembali</button>
+            <button type="button" class="next-btn" data-step="4">Lanjut</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 5 - Preview -->
+      <div class="form-step" data-step="5">
+        <div class="form-content full-width">
+          <div class="preview-box">
+            <h4>Preview Data Pendaftaran</h4>
+            <p><strong>Nama:</strong> <span id="preview-nama"></span></p>
+            <p><strong>Email:</strong> <span id="preview-email"></span></p>
+            <p><strong>Asal Sekolah / Instansi:</strong> <span id="preview-asal"></span></p>
+            <p><strong>Tipe Peserta:</strong> <span id="preview-tipe"></span></p>
+            <p><strong>Kategori Lomba:</strong> <span id="preview-kategori"></span></p>
+            <p><strong>Nama File:</strong> <span id="preview-file"></span></p>
+            <p><strong>Deskripsi Karya:</strong> <span id="preview-deskripsi"></span></p>
+            <div id="preview-team-container"></div>
+          </div>
+          <div class="button-group">
+            <button type="button" class="prev-btn" data-step="5">Kembali</button>
+            <button type="submit" class="submit-btn">Kirim</button>
+          </div>
+        </div>
+      </div>
+
+    </form>
+  </div>
+
+  <div class="modal" id="success-modal">
+    <div class="modal-content">
+      <h2>Pendaftaran Berhasil 🎉</h2>
+      <p>Terima kasih telah mendaftar di <b>WebNation</b>! Karya kamu akan segera direview oleh tim juri.</p>
+      <button class="next-btn" onclick="document.getElementById('success-modal').style.display='none'">Tutup</button>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const steps = document.querySelectorAll('.form-step');
+      const progressSteps = document.querySelectorAll('.progress-step');
+      const progressFill = document.querySelector('.progress-fill');
+      let currentStep = 1;
+      const tipeSelect = document.getElementById('tipe');
+      const teamContainer = document.getElementById('team-members-container');
+
+      tipeSelect.addEventListener('change', () => {
+        if (tipeSelect.value === 'Tim') { teamContainer.style.display = 'block'; } else { teamContainer.style.display = 'none'; teamContainer.querySelectorAll('input').forEach(i => i.value = ''); teamContainer.querySelectorAll('.error-msg').forEach(e => e.style.display = 'none'); }
+      });
+
+      function showStep(step) {
+        steps.forEach(s => s.classList.remove('active'));
+        steps[step - 1].classList.add('active');
+        progressSteps.forEach((p, i) => p.classList.toggle('active', i < step));
+        progressFill.style.width = ((step - 1) / (steps.length - 1)) * 100 + '%';
+        if (step === 5) fillPreview();
+        currentStep = step;
+      }
+
+      function validateStep(step) {
+        const currentForm = steps[step - 1];
+        let valid = true;
+        const requiredFields = currentForm.querySelectorAll('[required]');
+        requiredFields.forEach(input => {
+          const errorMsg = input.nextElementSibling;
+          if (input.type === 'email' && input.value.trim() !== '') {
+            const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!regex.test(input.value.trim())) {
+              input.classList.add('error');
+              if (errorMsg) { errorMsg.style.display = 'block'; errorMsg.textContent = 'Format email salah'; }
+              valid = false; return;
+            }
+          }
+          if (input.value.trim() === '') {
+            input.classList.add('error');
+            if (errorMsg) { errorMsg.style.display = 'block'; errorMsg.textContent = 'Kolom harus diisi'; }
+            valid = false;
+          } else {
+            input.classList.remove('error');
+            if (errorMsg) { errorMsg.style.display = 'none'; }
+          }
+        });
+
+        if (tipeSelect.value === 'Tim') {
+          const members = teamContainer.querySelectorAll('.member');
+          members.forEach(m => {
+            const name = m.querySelector('.team-name');
+            const email = m.querySelector('.team-email');
+            const error = m.querySelector('.error-msg');
+            if (name.value.trim() === '' && email.value.trim() === '') { return; }
+            let validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+            if (name.value.trim() === '' || email.value.trim() === '' || !validEmail) {
+              valid = false;
+              error.style.display = 'block';
+              error.textContent = 'Nama dan email harus diisi dengan benar';
+              name.classList.add('error'); email.classList.add('error');
+            } else { error.style.display = 'none'; name.classList.remove('error'); email.classList.remove('error'); }
+          });
+        }
+        return valid;
+      }
+
+      function fillPreview() {
+        document.getElementById('preview-nama').textContent = document.getElementById('nama').value;
+        document.getElementById('preview-email').textContent = document.getElementById('email').value;
+        document.getElementById('preview-asal').textContent = document.getElementById('asal').value;
+        document.getElementById('preview-tipe').textContent = document.getElementById('tipe').value;
+        document.getElementById('preview-kategori').textContent = document.getElementById('kategori').value;
+        const fileInput = document.getElementById('karya');
+        document.getElementById('preview-file').textContent = fileInput.files.length > 0 ? fileInput.files[0].name : '';
+        document.getElementById('preview-deskripsi').textContent = document.getElementById('deskripsi').value;
+        const teamPreview = document.getElementById('preview-team-container'); teamPreview.innerHTML = '';
+        if (tipeSelect.value === 'Tim') {
+          const members = teamContainer.querySelectorAll('.member');
+          let html = '<p><strong>Anggota Tim:</strong></p>';
+          members.forEach((m, i) => {
+            const name = m.querySelector('.team-name').value.trim();
+            const email = m.querySelector('.team-email').value.trim();
+            if (name && email) { html += `<p>${i + 1}. ${name} (${email})</p>`; }
+          });
+          teamPreview.innerHTML = html;
+        }
+      }
+
+      document.querySelectorAll('.next-btn').forEach(btn => { btn.addEventListener('click', () => { const step = parseInt(btn.dataset.step); if (validateStep(step)) showStep(step + 1); }); });
+      document.querySelectorAll('.prev-btn').forEach(btn => { btn.addEventListener('click', () => { const step = parseInt(btn.dataset.step); showStep(step - 1); }); });
+      document.getElementById('competition-form').addEventListener('submit', (e) => { e.preventDefault(); if (validateStep(currentStep)) { document.getElementById('success-modal').style.display = 'block'; showStep(1); document.getElementById('competition-form').reset(); document.querySelectorAll('.error-msg').forEach(msg => msg.style.display = 'none'); teamContainer.style.display = 'none'; } });
+      showStep(currentStep);
+    });
+  </script>
+
+</body>
+
+</html>
